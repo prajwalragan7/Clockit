@@ -1,0 +1,483 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   CLOCKIT Design System — 3 Subtle, Calm Role Themes (Light + Dark)
+     1. Employee / Intern ("member") — Soft Sage Mist
+     2. Manager ("manager")          — Soft Warm Taupe
+     3. Admin & HR ("admin")         — Soft Dusty Slate
+   Applied via document.documentElement.dataset.role in AppShell so
+   portaled dialogs, toasts, and menus inherit the active role palette too.
+   ========================================================================== */
+
+:root {
+  /* Default: Employee / Intern — Soft Sage Mist */
+  --background: #f6f7f5;
+  --foreground: #262d28;
+  --card: #ffffff;
+  --card-border: #e4e7e3;
+  --card-shadow: 0 1px 2px rgba(20, 28, 22, 0.03), 0 4px 12px -6px rgba(20, 28, 22, 0.04);
+  --card-shadow-hover: 0 8px 22px -12px rgba(20, 32, 24, 0.1), 0 1px 4px rgba(20, 28, 22, 0.04);
+  --muted: #eef0ec;
+  --muted-foreground: #667069;
+  --border: #e4e7e3;
+  --input: #d5dad4;
+  --ring: #4c6b5d;
+
+  --primary: #4c6b5d;
+  --primary-foreground: #ffffff;
+  --primary-soft: #ebf1ed;
+  --primary-soft-foreground: #3b5449;
+  --primary-glow: rgba(76, 107, 93, 0.06);
+
+  --success: #4e7a62;
+  --success-foreground: #ffffff;
+  --success-soft: #e6efe9;
+  --success-soft-foreground: #395c49;
+  --warning: #a67f48;
+  --warning-foreground: #ffffff;
+  --warning-soft: #f6efe2;
+  --warning-soft-foreground: #78592d;
+  --danger: #a65b53;
+  --danger-foreground: #ffffff;
+  --danger-soft: #f6eae8;
+  --danger-soft-foreground: #7e3f38;
+  --info: #5c7a8a;
+
+  --sidebar: #1e2621;
+  --sidebar-glow: rgba(157, 189, 173, 0.07);
+  --sidebar-foreground: #d8dfda;
+  --sidebar-muted: #8b968e;
+  --sidebar-active: #2a352f;
+  --sidebar-border: #28322c;
+  --sidebar-accent: #9dbdad;
+
+  --chart-1: #5a7b6b;
+  --chart-2: #a9c0b4;
+  --chart-3: #7d998b;
+  --chart-4: #c4a476;
+  --chart-5: #b87870;
+  --chart-grid: #e9ece8;
+}
+
+.dark {
+  --background: #161817;
+  --foreground: #e5e8e6;
+  --card: #1d201e;
+  --card-border: #2b302d;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 6px 16px -10px rgba(0, 0, 0, 0.35);
+  --card-shadow-hover: 0 10px 26px -14px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(138, 168, 153, 0.16);
+  --muted: #252927;
+  --muted-foreground: #949c97;
+  --border: #2b302d;
+  --input: #363d39;
+  --ring: #8aa899;
+
+  --primary: #8aa899;
+  --primary-foreground: #161c19;
+  --primary-soft: #252e29;
+  --primary-soft-foreground: #c4d6cd;
+  --primary-glow: rgba(138, 168, 153, 0.05);
+
+  --success: #8ab09a;
+  --success-foreground: #141e18;
+  --success-soft: #232d27;
+  --success-soft-foreground: #c1d9cb;
+  --warning: #c9aa7c;
+  --warning-foreground: #1f1910;
+  --warning-soft: #2e2920;
+  --warning-soft-foreground: #e4d1b4;
+  --danger: #c98880;
+  --danger-foreground: #221413;
+  --danger-soft: #2f2423;
+  --danger-soft-foreground: #e6c2bd;
+  --info: #8aa5b5;
+
+  --sidebar: #121413;
+  --sidebar-glow: rgba(157, 189, 173, 0.06);
+  --sidebar-foreground: #d8dfda;
+  --sidebar-muted: #7f8a82;
+  --sidebar-active: #212824;
+  --sidebar-border: #202522;
+  --sidebar-accent: #9dbdad;
+
+  --chart-1: #8aa899;
+  --chart-2: #485950;
+  --chart-3: #aec4b8;
+  --chart-4: #c9aa7c;
+  --chart-5: #c98880;
+  --chart-grid: #252a27;
+}
+
+/* ---------- 1. Employee / Intern — Midnight Plum & Lavender Mist ---------- */
+[data-role="member"] {
+  --background: #f6f5f9;
+  --foreground: #1e1929;
+  --card: #ffffff;
+  --card-border: #e4e0ec;
+  --card-shadow: 0 1px 2px rgba(30, 22, 48, 0.04), 0 4px 12px -6px rgba(30, 22, 48, 0.05);
+  --card-shadow-hover: 0 10px 26px -12px rgba(68, 48, 108, 0.14), 0 2px 5px rgba(30, 22, 48, 0.04);
+  --muted: #edeaf3;
+  --muted-foreground: #665e78;
+  --border: #e4e0ec;
+  --input: #d4cde0;
+  --ring: #5b4682;
+
+  --primary: #5b4682;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eeeaf6;
+  --primary-soft-foreground: #443366;
+  --primary-glow: rgba(91, 70, 130, 0.08);
+
+  --sidebar: #1e182b;
+  --sidebar-glow: rgba(178, 157, 227, 0.11);
+  --sidebar-foreground: #dfd9ea;
+  --sidebar-muted: #9389a6;
+  --sidebar-active: #2e2542;
+  --sidebar-border: #2a223b;
+  --sidebar-accent: #c5b3f0;
+
+  --chart-1: #5b4682;
+  --chart-2: #b8a8d8;
+  --chart-3: #836db0;
+  --chart-grid: #e8e4f0;
+}
+.dark[data-role="member"] {
+  --background: #13101a;
+  --foreground: #ece8f4;
+  --card: #1b1724;
+  --card-border: #2d263b;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 18px -10px rgba(0, 0, 0, 0.42);
+  --card-shadow-hover: 0 12px 28px -14px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(178, 157, 227, 0.22);
+  --muted: #251f33;
+  --muted-foreground: #a298b8;
+  --border: #2d263b;
+  --input: #3a314d;
+  --ring: #b29de3;
+
+  --primary: #b29de3;
+  --primary-foreground: #171124;
+  --primary-soft: #2a223b;
+  --primary-soft-foreground: #d9ccf5;
+  --primary-glow: rgba(178, 157, 227, 0.08);
+
+  --sidebar: #0e0b14;
+  --sidebar-glow: rgba(178, 157, 227, 0.1);
+  --sidebar-foreground: #dfd9ea;
+  --sidebar-muted: #867b9c;
+  --sidebar-active: #231c33;
+  --sidebar-border: #1e182b;
+  --sidebar-accent: #c5b3f0;
+
+  --chart-1: #b29de3;
+  --chart-2: #524173;
+  --chart-3: #cbbaf0;
+  --chart-grid: #241e30;
+}
+
+/* ---------- 2. Manager — Soft Warm Taupe ---------- */
+[data-role="manager"] {
+  --background: #f8f6f3;
+  --foreground: #2d2520;
+  --card: #ffffff;
+  --card-border: #e8e2db;
+  --card-shadow: 0 1px 2px rgba(40, 28, 20, 0.03), 0 4px 12px -6px rgba(40, 28, 20, 0.04);
+  --card-shadow-hover: 0 8px 22px -12px rgba(70, 48, 34, 0.11), 0 1px 4px rgba(40, 28, 20, 0.04);
+  --muted: #f1ece7;
+  --muted-foreground: #73665d;
+  --border: #e8e2db;
+  --input: #dcd3ca;
+  --ring: #8c6853;
+
+  --primary: #8c6853;
+  --primary-foreground: #ffffff;
+  --primary-soft: #f3ece7;
+  --primary-soft-foreground: #694c3b;
+  --primary-glow: rgba(140, 104, 83, 0.06);
+
+  --sidebar: #241f1c;
+  --sidebar-glow: rgba(204, 176, 159, 0.07);
+  --sidebar-foreground: #e3dcd7;
+  --sidebar-muted: #9a8e86;
+  --sidebar-active: #332b26;
+  --sidebar-border: #302924;
+  --sidebar-accent: #ccb09f;
+
+  --chart-1: #96725c;
+  --chart-2: #cbb4a6;
+  --chart-3: #ae8d79;
+  --chart-grid: #ede8e2;
+}
+.dark[data-role="manager"] {
+  --background: #181614;
+  --foreground: #ebe6e2;
+  --card: #201d1a;
+  --card-border: #312c27;
+  --card-shadow-hover: 0 10px 26px -14px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(194, 161, 141, 0.16);
+  --muted: #292420;
+  --muted-foreground: #a1968d;
+  --border: #312c27;
+  --input: #3e3731;
+  --ring: #c2a18d;
+
+  --primary: #c2a18d;
+  --primary-foreground: #201712;
+  --primary-soft: #2f2823;
+  --primary-soft-foreground: #dfd0c6;
+  --primary-glow: rgba(194, 161, 141, 0.05);
+
+  --sidebar: #131110;
+  --sidebar-glow: rgba(204, 176, 159, 0.06);
+  --sidebar-foreground: #e3dcd7;
+  --sidebar-muted: #8c8179;
+  --sidebar-active: #26211d;
+  --sidebar-border: #24201c;
+  --sidebar-accent: #ccb09f;
+
+  --chart-1: #c2a18d;
+  --chart-2: #5c4b40;
+  --chart-3: #d4bca9;
+  --chart-grid: #292521;
+}
+
+/* ---------- 3. Admin & HR — Soft Dusty Slate ---------- */
+[data-role="admin"] {
+  --background: #f4f6f8;
+  --foreground: #222933;
+  --card: #ffffff;
+  --card-border: #e1e6ec;
+  --card-shadow: 0 1px 2px rgba(24, 34, 48, 0.03), 0 4px 12px -6px rgba(24, 34, 48, 0.04);
+  --card-shadow-hover: 0 8px 22px -12px rgba(40, 56, 78, 0.11), 0 1px 4px rgba(24, 34, 48, 0.04);
+  --muted: #ebeef2;
+  --muted-foreground: #616d7a;
+  --border: #e1e6ec;
+  --input: #d1d8e0;
+  --ring: #4f667f;
+
+  --primary: #4f667f;
+  --primary-foreground: #ffffff;
+  --primary-soft: #eaf0f5;
+  --primary-soft-foreground: #3a4d61;
+  --primary-glow: rgba(79, 102, 127, 0.06);
+
+  --sidebar: #1c2229;
+  --sidebar-glow: rgba(163, 184, 204, 0.07);
+  --sidebar-foreground: #d8dfe7;
+  --sidebar-muted: #86929f;
+  --sidebar-active: #28313b;
+  --sidebar-border: #262e37;
+  --sidebar-accent: #a3b8cc;
+
+  --chart-1: #5a728c;
+  --chart-2: #aebfcd;
+  --chart-3: #7f97af;
+  --chart-grid: #e5eaef;
+}
+.dark[data-role="admin"] {
+  --background: #15181c;
+  --foreground: #e3e8ee;
+  --card: #1c2026;
+  --card-border: #2a3038;
+  --card-shadow-hover: 0 10px 26px -14px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(149, 173, 196, 0.16);
+  --muted: #242930;
+  --muted-foreground: #909aa6;
+  --border: #2a3038;
+  --input: #363e48;
+  --ring: #95adc4;
+
+  --primary: #95adc4;
+  --primary-foreground: #141b22;
+  --primary-soft: #242c35;
+  --primary-soft-foreground: #c6d5e3;
+  --primary-glow: rgba(149, 173, 196, 0.05);
+
+  --sidebar: #111317;
+  --sidebar-glow: rgba(163, 184, 204, 0.06);
+  --sidebar-foreground: #d8dfe7;
+  --sidebar-muted: #7b8693;
+  --sidebar-active: #20262e;
+  --sidebar-border: #1e2329;
+  --sidebar-accent: #a3b8cc;
+
+  --chart-1: #95adc4;
+  --chart-2: #465363;
+  --chart-3: #b4c7d9;
+  --chart-grid: #242a31;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-foreground: var(--success-soft-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-foreground: var(--warning-soft-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-foreground: var(--danger-soft-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-info: var(--info);
+
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-scale-in: scale-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-in-left: slide-in-left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-slide-up: slide-up 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-page-in: page-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--background);
+    background-image: none;
+    color: var(--foreground);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.2s ease;
+  }
+  @media (min-width: 640px) {
+    body {
+      background-image:
+        radial-gradient(900px 420px at 88% -8%, var(--primary-glow), transparent 65%),
+        radial-gradient(700px 360px at 18% -10%, var(--primary-glow), transparent 60%);
+      background-attachment: fixed;
+    }
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--primary-soft-foreground);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--input);
+}
+
+/* Surface helpers */
+.sidebar-surface {
+  background-color: var(--sidebar);
+  background-image: radial-gradient(360px 260px at 0% 0%, var(--sidebar-glow), transparent 72%);
+}
+
+/* iPhone/iPad: Safari zooms in on any field smaller than 16px when it's tapped and stays zoomed,
+   which pushes the page sideways. Unlayered, so it wins over the text-sm utility. */
+@supports (-webkit-touch-callout: none) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Force native <select> arrow off on styled Select wrappers (custom Lucide chevron renders instead).
+   Keep vendor pseudo-elements in separate rules so Chromium doesn't drop ::picker-icon due to ::-ms-expand. */
+select.ui-select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: none !important;
+}
+select.ui-select::-ms-expand {
+  display: none !important;
+}
+select.ui-select::picker-icon {
+  display: none !important;
+}
+
+/* Keep browser autofill from painting a bright blue/yellow box inside calm inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--foreground);
+  -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+.login-field input:-webkit-autofill,
+.login-field input:-webkit-autofill:hover,
+.login-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #2f3430;
+  -webkit-box-shadow: 0 0 0 1000px #fbfaf7 inset;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
