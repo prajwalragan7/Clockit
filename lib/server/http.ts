@@ -8,5 +8,5 @@ export const error = (message: string, status = 400) => json({ error: message },
 export function serverError(e: unknown) {
   console.error(e);
   const msg = e instanceof Error ? e.message : String(e);
-  return error(/DATABASE_URL|AUTH_SECRET/.test(msg) ? msg : "Something went wrong on the server. Please try again.", 500);
+  return error(/MONGODB_URI|DATABASE_URL|AUTH_SECRET/.test(msg) ? msg : "Something went wrong on the server. Please try again.", 500);
 }

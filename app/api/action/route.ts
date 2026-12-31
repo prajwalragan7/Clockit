@@ -1,5 +1,5 @@
 import { ActionError, applyAction, isActionType, type Action } from "@/lib/reducer";
-import { transaction } from "@/lib/server/db";
+import { withStore } from "@/lib/server/db";
 import { updateState, viewFor } from "@/lib/server/repo";
 import { droppedFileIds } from "@/lib/server/files";
 import { error, json, serverError } from "@/lib/server/http";
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     if (result === "signed-out") return error("Not signed in", 401);
     if ("denied" in result) return json({ error: result.denied, state: viewFor(state, claim.id) }, 403);
     // documents removed from a meeting or weekly update are deleted from storage too
-    if (result.dropped.length) await transaction((db) => db.query("delete from files where id = any($1)", [result.dropped]));
+    if (result.dropped.length) await withStore((store) => store.deleteFiles(result.dropped));
     return json({ state: viewFor(state, result.userId) });
   } catch (e) {
     return serverError(e);

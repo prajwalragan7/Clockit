@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { ActionError, applyAction, type Action } from "@/lib/reducer";
-import { transaction } from "@/lib/server/db";
+import { withStore } from "@/lib/server/db";
 import { updateState, viewFor } from "@/lib/server/repo";
 import { error, json, serverError } from "@/lib/server/http";
 import { sessionClaim, sessionUser } from "@/lib/server/session";
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   const id = `f_${randomUUID().replace(/-/g, "")}`;
   try {
     const data = Buffer.from(await file.arrayBuffer());
-    await transaction((db) => db.query("insert into files (id, meeting_id, data) values ($1, $2, $3)", [id, meetingId, data]), { write: true });
+    await withStore((store) => store.putFile(id, meetingId, data), { write: true });
     const { state, result } = await updateState<Outcome>(async (s) => {
       const user = await sessionUser(s, claim);
       if (!user) return { next: s, result: "signed-out" };
@@ -39,12 +39,12 @@ export async function POST(req: Request) {
       }
     });
     if (result === "signed-out" || "denied" in result) {
-      await transaction((db) => db.query("delete from files where id = $1", [id]));
+      await withStore((store) => store.deleteFiles([id]));
       return result === "signed-out" ? error("Not signed in", 401) : error(result.denied, 403);
     }
     return json({ state: viewFor(state, result.userId) });
   } catch (e) {
-    await transaction((db) => db.query("delete from files where id = $1", [id])).catch(() => {});
+    await withStore((store) => store.deleteFiles([id])).catch(() => {});
     return serverError(e);
   }
 }

@@ -1,5 +1,5 @@
 import type { AppState, MeetingFile } from "@/lib/types";
-import { transaction } from "./db";
+import { withStore } from "./db";
 
 /** Ids of every stored file the data still points to: meeting KT documents and weekly report PDFs. */
 export const allFileIds = (s: AppState) => [...s.meetings.flatMap((m) => m.files.map((f) => f.id)), ...s.plans.flatMap((p) => (p.report ? [p.report.id] : []))];
@@ -15,11 +15,11 @@ const VIEWABLE = /^(application\/pdf|image\/(png|jpeg|gif|webp)|text\/plain)$/;
 
 /** Send a stored file: a download by default, or shown in the tab with `?view=1` for safe types. */
 export async function sendStoredFile(req: Request, meta: MeetingFile) {
-  const row = (await transaction((db) => db.query("select data from files where id = $1", [meta.id])))[0];
-  if (!row) return null;
+  const data = await withStore((store) => store.getFile(meta.id));
+  if (!data) return null;
   const view = new URL(req.url).searchParams.get("view") === "1" && VIEWABLE.test(meta.type);
   const name = encodeURIComponent(meta.name).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
-  return new Response(new Uint8Array(row.data as Uint8Array), {
+  return new Response(new Uint8Array(data), {
     headers: {
       "Content-Type": view ? meta.type : "application/octet-stream",
       "Content-Disposition": `${view ? "inline" : "attachment"}; filename*=UTF-8''${name}`,
